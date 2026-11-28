@@ -1,0 +1,1 @@
+{"allowlistMainnet":[],"allowlistTestnet":["USDT/WHSK","SWAP1/WHSK","USDC/WHSK","TK3/USDT","TT1/WHSK","TT2/TT1"],"cooldownSec":300,"mainnetTradingEnabled":false,"maxDailyLossUsd":20,"maxTradeUsd":5,"maxTradesPerDay":20,"minConfidence":0.55,"paused":false,"slippageBps":100,"stopLossPct":5}
