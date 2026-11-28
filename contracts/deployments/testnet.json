@@ -1,0 +1,12 @@
+{
+  "network": "testnet",
+  "chainId": 133,
+  "contract": "TradeJournal",
+  "address": "0x2d686db83ab04efaa4a2253de8f9af6648b3ebbb",
+  "deployTxHash": "0xe69e88ab8483e257a68844364db31eb360f9d7fa198f2de7d2594fa343cdf1f4",
+  "deployer": "0x6b52321A10BEEea49A0909aED976A378bc13F43B",
+  "blockNumber": 36328493,
+  "gasUsed": "1688247",
+  "explorer": "https://testnet-explorer.hskchain.net/address/0x2d686db83ab04efaa4a2253de8f9af6648b3ebbb",
+  "deployedAt": "2026-11-28T05:27:21.665Z"
+}

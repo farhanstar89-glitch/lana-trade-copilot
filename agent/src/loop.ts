@@ -1,13 +1,15 @@
 // Shared agent loop: read pools -> CEX -> signals -> guards -> execute -> state.
 // Used by both paper.ts (simulate) and live.ts (real testnet trades).
 // Writes agent/state/state.json (web UI schema) + events.jsonl every tick.
+import { existsSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
+import { join } from 'node:path';
 import { readAllPools, type PoolSnapshot } from './chain/pool.js';
 import { getCexPrices } from './chain/cex.js';
 import { evaluatePool, bestSignal, DEFAULT_ENGINE_OPTS, type Signal } from './signals/engine.js';
 import { loadMandate, readCommand, applyCommand, checkTrade, stopLossExits, type Mandate } from './guards/mandate.js';
 import { buildSwapPlan, executeSwap, type LiveContext } from './execution/swap.js';
 import { loadState, saveState, logEvent, pushDecision, applyFill, refreshMarketState, usdPriceOfBaseFromMap, usdPriceMap, markPaperVerified, type AgentState } from './state/store.js';
-import { sleep, nowWib, fmt } from './util.js';
+import { sleep, nowWib, fmt, repoRoot } from './util.js';
 
 export interface LoopOpts {
   mode: 'paper' | 'live';
@@ -19,6 +21,52 @@ export interface LoopOpts {
 }
 
 const sleepMs = (s: number) => sleep(s * 1000);
+
+/**
+ * Single-instance lock for the agent loop (agent/state/loop.lock).
+ * A second loop process refuses to start while the lock holder's PID is
+ * alive; a lock whose PID is dead is treated as stale and replaced.
+ * The lock is released on normal exit and on SIGINT/SIGTERM. The lockfile
+ * itself is gitignored — never commit it.
+ */
+export function acquireLoopLock(mode: string): () => void {
+  const lockPath = join(repoRoot(), 'agent', 'state', 'loop.lock');
+  if (existsSync(lockPath)) {
+    let stale = false;
+    try {
+      const prev = JSON.parse(readFileSync(lockPath, 'utf8')) as { pid?: number; mode?: string; startedAt?: string };
+      if (typeof prev.pid === 'number' && prev.pid > 0) {
+        try {
+          process.kill(prev.pid, 0); // alive -> refuse
+          throw new Error(
+            `Another agent loop is already running (pid ${prev.pid}, mode ${prev.mode ?? '?'}, since ${prev.startedAt ?? '?'}). Refusing to start a second loop — stop it first or delete ${lockPath} if it is stale.`,
+          );
+        } catch (e: unknown) {
+          if ((e as Error).message?.startsWith('Another agent loop')) throw e;
+          if ((e as NodeJS.ErrnoException).code === 'ESRCH') stale = true; // PID dead
+          else if ((e as NodeJS.ErrnoException).code === 'EPERM') {
+            throw new Error(`Another agent loop is already running (pid ${prev.pid}). Refusing to start a second loop.`);
+          } else stale = true;
+        }
+      } else stale = true;
+    } catch (e: unknown) {
+      if ((e as Error).message?.startsWith('Another agent loop')) throw e;
+      stale = true; // unreadable/corrupt lockfile -> replace it
+    }
+    if (stale) console.log('[lock] Replacing stale lockfile (previous holder is gone).');
+  }
+  writeFileSync(lockPath, JSON.stringify({ pid: process.pid, mode, startedAt: new Date().toISOString() }, null, 2));
+  let released = false;
+  const release = (): void => {
+    if (released) return;
+    released = true;
+    try { unlinkSync(lockPath); } catch { /* already gone */ }
+  };
+  process.on('exit', release);
+  process.on('SIGINT', () => { release(); process.exit(130); });
+  process.on('SIGTERM', () => { release(); process.exit(143); });
+  return release;
+}
 
 function syncMandateToState(state: AgentState, mandate: Mandate): void {
   state.mandate = {
@@ -35,6 +83,8 @@ function syncMandateToState(state: AgentState, mandate: Mandate): void {
 }
 
 export async function runLoop(opts: LoopOpts): Promise<void> {
+  const releaseLock = acquireLoopLock(opts.mode);
+  console.log(`[lock] Loop lock acquired (pid ${process.pid}, mode ${opts.mode}).`);
   const mandate: Mandate = loadMandate();
   const state: AgentState = loadState(opts.mode, opts.walletAddress);
   syncMandateToState(state, mandate);
@@ -117,6 +167,8 @@ export async function runLoop(opts: LoopOpts): Promise<void> {
     }
     if (opts.maxIterations === 0 || iter < opts.maxIterations) await sleepMs(opts.loopSeconds);
   }
+  releaseLock();
+  console.log(`[lock] Loop lock released (pid ${process.pid}).`);
   console.log(`[agent] Loop finished after ${iter} iteration(s). Paper trades: ${paperTrades}. State: agent/state/state.json`);
 }
 

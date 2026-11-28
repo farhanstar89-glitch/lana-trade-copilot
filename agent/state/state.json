@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T05:17:46.574Z",
-  "mode": "paper",
+  "updatedAt": "2026-11-28T05:30:20.442Z",
+  "mode": "live",
   "network": "testnet",
   "chain": "HSK Chain Testnet",
   "chainId": 133,
   "wallet": "0x0000000000000000000000000000000000000000",
-  "paused": true,
-  "status": "paused",
+  "paused": false,
+  "status": "watching",
   "mandate": {
     "maxTradeSizeUsdt": 5,
     "maxDailyLossUsdt": 20,
@@ -24,24 +24,24 @@
     ]
   },
   "risk": {
-    "dailyPnlUsdt": 0,
-    "dailyLossUsdt": 0,
+    "dailyPnlUsdt": -0.0004999500049986949,
+    "dailyLossUsdt": 0.0004999500049986949,
     "dailyLossLimitUsdt": 20,
     "tradesToday": 1,
     "maxTradesPerDay": 20,
     "lastTradeAt": "2026-11-28T05:16:30.092Z",
     "cooldownEndsAt": "2026-11-28T05:21:30.092Z",
-    "cooldownRemainingSeconds": 224,
-    "inCooldown": true
+    "cooldownRemainingSeconds": 0,
+    "inCooldown": false
   },
   "portfolio": {
     "startingUsdt": 100,
-    "totalValueUsdt": 100,
+    "totalValueUsdt": 99.999500049995,
     "cashUsdt": 95,
-    "pnlUsdt": 0,
-    "pnlPct": 0,
+    "pnlUsdt": -0.0004999500049986949,
+    "pnlPct": -0.0004999500049986949,
     "realizedUsdt": 0,
-    "unrealizedUsdt": 0
+    "unrealizedUsdt": -0.0004999500049986949
   },
   "positions": [
     {
@@ -50,10 +50,10 @@
       "baseSymbol": "WHSK",
       "baseAmount": 0.09221223690854621,
       "entryPriceUsdt": 54.222738408990935,
-      "currentPriceUsdt": 54.222738408990935,
-      "valueUsdt": 5,
-      "pnlUsdt": 0,
-      "pnlPct": 0,
+      "currentPriceUsdt": 54.217316677323204,
+      "valueUsdt": 4.999500049995001,
+      "pnlUsdt": -0.0004999500049986949,
+      "pnlPct": -0.009999000099973898,
       "openedAt": "2026-11-28T05:16:30.092Z",
       "stopLossPriceUsdt": 51.51160148854139
     }
@@ -63,23 +63,23 @@
       "pair": "USDT/WHSK",
       "address": "0xc076FB478b77633736738579c7f48D2539604a50",
       "fee": 3000,
-      "spotPriceUsdt": 54.222738408990935,
-      "twapPriceUsdt": 54.222738408990935,
+      "spotPriceUsdt": 54.217316677323204,
+      "twapPriceUsdt": 54.219340727060406,
       "twapWindowSeconds": 300,
       "spreadVsCexPct": 0,
       "source": "live",
-      "updatedAt": "2026-11-28T05:17:43.930Z"
+      "updatedAt": "2026-11-28T05:30:17.160Z"
     },
     {
       "pair": "SWAP1/WHSK",
       "address": "0x5f1Bf8300086841b0316e291b9084694BA2b2B93",
       "fee": 3000,
-      "spotPriceUsdt": 0.335060110593991,
-      "twapPriceUsdt": 0.335060110593991,
+      "spotPriceUsdt": 0.33502660793319766,
+      "twapPriceUsdt": 0.33502660793319766,
       "twapWindowSeconds": 300,
       "spreadVsCexPct": 0,
       "source": "live",
-      "updatedAt": "2026-11-28T05:17:44.018Z"
+      "updatedAt": "2026-11-28T05:30:17.041Z"
     },
     {
       "pair": "USDC/WHSK",
@@ -90,7 +90,7 @@
       "twapWindowSeconds": 300,
       "spreadVsCexPct": 0,
       "source": "live",
-      "updatedAt": "2026-11-28T05:17:43.513Z"
+      "updatedAt": "2026-11-28T05:30:17.055Z"
     },
     {
       "pair": "TK3/USDT",
@@ -101,29 +101,29 @@
       "twapWindowSeconds": 300,
       "spreadVsCexPct": 0,
       "source": "live",
-      "updatedAt": "2026-11-28T05:17:43.940Z"
+      "updatedAt": "2026-11-28T05:30:17.336Z"
     },
     {
       "pair": "TT1/WHSK",
       "address": "0x9fCdf0d609B36e2C8F8a194BeD2583c772d6EF76",
       "fee": 3000,
-      "spotPriceUsdt": 3.1438329142050097,
-      "twapPriceUsdt": 3.1438329142050097,
+      "spotPriceUsdt": 3.143518562348775,
+      "twapPriceUsdt": 3.143518562348775,
       "twapWindowSeconds": 300,
       "spreadVsCexPct": 0,
       "source": "live",
-      "updatedAt": "2026-11-28T05:17:43.843Z"
+      "updatedAt": "2026-11-28T05:30:17.100Z"
     },
     {
       "pair": "TT2/TT1",
       "address": "0xf826C65abDFF3B817e846DB4dfB68107CEFeB6b5",
       "fee": 3000,
-      "spotPriceUsdt": 1.0408086927116809,
-      "twapPriceUsdt": 1.0408086927116809,
+      "spotPriceUsdt": 1.040704622249456,
+      "twapPriceUsdt": 1.040704622249456,
       "twapWindowSeconds": 300,
       "spreadVsCexPct": 0,
       "source": "live",
-      "updatedAt": "2026-11-28T05:17:44.064Z"
+      "updatedAt": "2026-11-28T05:30:16.905Z"
     }
   ],
   "lastSignal": {
@@ -136,6 +136,132 @@
     "blockedReason": "BLOCKED: trading is paused (mandate / chat UI command)"
   },
   "recentDecisions": [
+    {
+      "at": "2026-11-28T05:30:20.441Z",
+      "kind": "signal",
+      "pair": "TT2/TT1",
+      "text": "No trade on TT2/TT1",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:30:20.441Z",
+      "kind": "signal",
+      "pair": "TT1/WHSK",
+      "text": "No trade on TT1/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:30:20.441Z",
+      "kind": "signal",
+      "pair": "TK3/USDT",
+      "text": "No trade on TK3/USDT",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:30:20.441Z",
+      "kind": "signal",
+      "pair": "USDC/WHSK",
+      "text": "No trade on USDC/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:30:20.441Z",
+      "kind": "signal",
+      "pair": "SWAP1/WHSK",
+      "text": "No trade on SWAP1/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:30:20.441Z",
+      "kind": "signal",
+      "pair": "USDT/WHSK",
+      "text": "No trade on USDT/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:43.170Z",
+      "kind": "signal",
+      "pair": "TT2/TT1",
+      "text": "No trade on TT2/TT1",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:43.170Z",
+      "kind": "signal",
+      "pair": "TT1/WHSK",
+      "text": "No trade on TT1/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:43.170Z",
+      "kind": "signal",
+      "pair": "TK3/USDT",
+      "text": "No trade on TK3/USDT",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:43.170Z",
+      "kind": "signal",
+      "pair": "USDC/WHSK",
+      "text": "No trade on USDC/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:43.170Z",
+      "kind": "signal",
+      "pair": "SWAP1/WHSK",
+      "text": "No trade on SWAP1/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:43.170Z",
+      "kind": "signal",
+      "pair": "USDT/WHSK",
+      "text": "No trade on USDT/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:05.901Z",
+      "kind": "signal",
+      "pair": "TT2/TT1",
+      "text": "No trade on TT2/TT1",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:05.901Z",
+      "kind": "signal",
+      "pair": "TT1/WHSK",
+      "text": "No trade on TT1/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:05.901Z",
+      "kind": "signal",
+      "pair": "TK3/USDT",
+      "text": "No trade on TK3/USDT",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:05.901Z",
+      "kind": "signal",
+      "pair": "USDC/WHSK",
+      "text": "No trade on USDC/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:05.893Z",
+      "kind": "signal",
+      "pair": "SWAP1/WHSK",
+      "text": "No trade on SWAP1/WHSK",
+      "reason": "No signal this tick"
+    },
+    {
+      "at": "2026-11-28T05:29:05.893Z",
+      "kind": "signal",
+      "pair": "USDT/WHSK",
+      "text": "No trade on USDT/WHSK",
+      "reason": "No signal this tick"
+    },
     {
       "at": "2026-11-28T05:17:46.573Z",
       "kind": "blocked",
@@ -219,132 +345,6 @@
       "pair": "SWAP1/WHSK",
       "text": "No trade on SWAP1/WHSK",
       "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:34.910Z",
-      "kind": "signal",
-      "pair": "USDT/WHSK",
-      "text": "No trade on USDT/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:17.281Z",
-      "kind": "signal",
-      "pair": "TT2/TT1",
-      "text": "No trade on TT2/TT1",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:17.281Z",
-      "kind": "signal",
-      "pair": "TT1/WHSK",
-      "text": "No trade on TT1/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:17.281Z",
-      "kind": "signal",
-      "pair": "TK3/USDT",
-      "text": "No trade on TK3/USDT",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:17.281Z",
-      "kind": "signal",
-      "pair": "USDC/WHSK",
-      "text": "No trade on USDC/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:17.281Z",
-      "kind": "signal",
-      "pair": "SWAP1/WHSK",
-      "text": "No trade on SWAP1/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:17.281Z",
-      "kind": "signal",
-      "pair": "USDT/WHSK",
-      "text": "No trade on USDT/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:08.676Z",
-      "kind": "signal",
-      "pair": "TT2/TT1",
-      "text": "No trade on TT2/TT1",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:08.676Z",
-      "kind": "signal",
-      "pair": "TT1/WHSK",
-      "text": "No trade on TT1/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:08.675Z",
-      "kind": "signal",
-      "pair": "TK3/USDT",
-      "text": "No trade on TK3/USDT",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:08.675Z",
-      "kind": "signal",
-      "pair": "USDC/WHSK",
-      "text": "No trade on USDC/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:08.675Z",
-      "kind": "signal",
-      "pair": "SWAP1/WHSK",
-      "text": "No trade on SWAP1/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:17:08.675Z",
-      "kind": "signal",
-      "pair": "USDT/WHSK",
-      "text": "No trade on USDT/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:16:47.805Z",
-      "kind": "signal",
-      "pair": "TT2/TT1",
-      "text": "No trade on TT2/TT1",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:16:47.805Z",
-      "kind": "signal",
-      "pair": "TT1/WHSK",
-      "text": "No trade on TT1/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:16:47.805Z",
-      "kind": "signal",
-      "pair": "TK3/USDT",
-      "text": "No trade on TK3/USDT",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:16:47.805Z",
-      "kind": "signal",
-      "pair": "USDC/WHSK",
-      "text": "No trade on USDC/WHSK",
-      "reason": "No signal this tick"
-    },
-    {
-      "at": "2026-11-28T05:16:47.805Z",
-      "kind": "signal",
-      "pair": "SWAP1/WHSK",
-      "text": "No trade on SWAP1/WHSK",
-      "reason": "No signal this tick"
     }
   ],
   "trades": [
@@ -363,40 +363,40 @@
   "dataSourceNote": "Live on-chain reads from HSKSwap testnet pools (slot0 + observe TWAP). CEX spread is 0 for testnet pairs: WHSK is a mock token not pegged to real HSK, so no CEX comparison is meaningful there.",
   "lastPrices": {
     "USDT/WHSK": {
-      "priceToken0PerToken1": 54.222738408990935,
-      "twap5": 0.01844244738170924,
+      "priceToken0PerToken1": 54.217316677323204,
+      "twap5": 0.018443603086839244,
       "twap30": 0.01844244738170924,
-      "at": "2026-11-28T05:17:43.930Z"
+      "at": "2026-11-28T05:30:17.160Z"
     },
     "SWAP1/WHSK": {
       "priceToken0PerToken1": 161.8298827421308,
       "twap5": 0.006179328459339358,
       "twap30": 0.006179328459339358,
-      "at": "2026-11-28T05:17:44.018Z"
+      "at": "2026-11-28T05:30:17.041Z"
     },
     "USDC/WHSK": {
       "priceToken0PerToken1": 0.0026425773715900553,
       "twap5": 378.4184375265023,
       "twap30": 378.4184375265023,
-      "at": "2026-11-28T05:17:43.513Z"
+      "at": "2026-11-28T05:30:17.055Z"
     },
     "TK3/USDT": {
       "priceToken0PerToken1": 4.500213297122243,
       "twap5": 0.2222116895302432,
       "twap30": 0.2222116895302432,
-      "at": "2026-11-28T05:17:43.940Z"
+      "at": "2026-11-28T05:30:17.336Z"
     },
     "TT1/WHSK": {
       "priceToken0PerToken1": 17.24733466718043,
       "twap5": 0.05797997309711152,
       "twap30": 0.05797997309711152,
-      "at": "2026-11-28T05:17:43.843Z"
+      "at": "2026-11-28T05:30:17.100Z"
     },
     "TT2/TT1": {
       "priceToken0PerToken1": 3.0205675031539125,
       "twap5": 0.33106361601118145,
       "twap30": 0.33106361601118145,
-      "at": "2026-11-28T05:17:44.064Z"
+      "at": "2026-11-28T05:30:16.905Z"
     }
   },
   "lastTradeAtByPair": {

@@ -14,11 +14,15 @@ import type { PoolSnapshot } from '../chain/pool.js';
 import type { Signal } from '../signals/engine.js';
 import type { Mandate } from '../guards/mandate.js';
 
+// HSKSwap router variant: exactInputSingle has NO deadline field
+// (selector 0x04e45aaf, verified against the on-chain ABI on testnet +
+// mainnet) — the standard SwapRouter02 ABI (0x414bf389, with deadline)
+// hits the fallback and reverts here. Do NOT 'fix' this back.
 const ROUTER_ABI = [
   { name: 'exactInputSingle', type: 'function', stateMutability: 'payable', inputs: [{ name: 'params', type: 'tuple', components: [
     { name: 'tokenIn', type: 'address' }, { name: 'tokenOut', type: 'address' },
     { name: 'fee', type: 'uint24' }, { name: 'recipient', type: 'address' },
-    { name: 'deadline', type: 'uint256' }, { name: 'amountIn', type: 'uint256' },
+    { name: 'amountIn', type: 'uint256' },
     { name: 'amountOutMinimum', type: 'uint256' }, { name: 'sqrtPriceLimitX96', type: 'uint160' }] }],
     outputs: [{ name: 'amountOut', type: 'uint256' }] },
 ] as const;
@@ -41,7 +45,6 @@ export interface SwapPlan {
   amountOutMinimum: bigint;
   amountOutExpected: number; // human units of tokenOut, from TWAP quote
   quotePrice: number; // tokenOut per tokenIn used for the quote
-  deadline: number;
   calldata: Hex;
   router: Address;
 }
@@ -85,11 +88,10 @@ export function buildSwapPlan(signal: Signal, snap: PoolSnapshot, mandate: Manda
   const expectedOut = amountInHuman * outPerIn;
   const minOut = (expectedOut * (10_000 - mandate.slippageBps)) / 10_000;
   const amountOutMinimum = parseUnits(minOut.toFixed(tokenOut.decimals >= 6 ? 6 : tokenOut.decimals), tokenOut.decimals);
-  const deadline = Math.floor(Date.now() / 1000) + 600; // 10 min
   const calldata = encodeFunctionData({
     abi: ROUTER_ABI,
     functionName: 'exactInputSingle',
-    args: [{ tokenIn: tokenIn.address, tokenOut: tokenOut.address, fee: snap.fee, recipient, deadline: BigInt(deadline), amountIn, amountOutMinimum, sqrtPriceLimitX96: 0n }],
+    args: [{ tokenIn: tokenIn.address, tokenOut: tokenOut.address, fee: snap.fee, recipient, amountIn, amountOutMinimum, sqrtPriceLimitX96: 0n }],
   });
   return {
     pair: snap.pair, direction: signal.direction,
@@ -97,7 +99,7 @@ export function buildSwapPlan(signal: Signal, snap: PoolSnapshot, mandate: Manda
     tokenInSymbol: tokenIn.symbol, tokenOutSymbol: tokenOut.symbol,
     tokenInDecimals: tokenIn.decimals, tokenOutDecimals: tokenOut.decimals,
     fee: snap.fee, amountIn, amountInHuman, amountOutMinimum,
-    amountOutExpected: expectedOut, quotePrice, deadline, calldata,
+    amountOutExpected: expectedOut, quotePrice, calldata,
     router: TESTNET.router as Address,
   };
 }
@@ -151,7 +153,7 @@ export async function executeSwap(
       amountOutHuman: plan.amountOutExpected,
       tokenInSymbol: plan.tokenInSymbol,
       tokenOutSymbol: plan.tokenOutSymbol,
-      note: `PAPER ONLY — no signature, no broadcast. Would call ${plan.router} exactInputSingle(${plan.amountInHuman} ${plan.tokenInSymbol} -> min ${formatUnits(plan.amountOutMinimum, plan.tokenOutDecimals)} ${plan.tokenOutSymbol}, fee ${plan.fee}, deadline ${plan.deadline}). Calldata: ${plan.calldata}`,
+      note: `PAPER ONLY — no signature, no broadcast. Would call ${plan.router} exactInputSingle(${plan.amountInHuman} ${plan.tokenInSymbol} -> min ${formatUnits(plan.amountOutMinimum, plan.tokenOutDecimals)} ${plan.tokenOutSymbol}, fee ${plan.fee}). Calldata: ${plan.calldata}`,
     };
   }
   // ---- live path ----
@@ -176,7 +178,7 @@ export async function executeSwap(
   }
   const hash = await walletClient.writeContract({
     address: plan.router, abi: ROUTER_ABI, functionName: 'exactInputSingle',
-    args: [{ tokenIn: plan.tokenIn, tokenOut: plan.tokenOut, fee: plan.fee, recipient: address, deadline: BigInt(plan.deadline), amountIn: plan.amountIn, amountOutMinimum: plan.amountOutMinimum, sqrtPriceLimitX96: 0n }],
+    args: [{ tokenIn: plan.tokenIn, tokenOut: plan.tokenOut, fee: plan.fee, recipient: address, amountIn: plan.amountIn, amountOutMinimum: plan.amountOutMinimum, sqrtPriceLimitX96: 0n }],
     account: address, chain: hskTestnet,
   });
   const receipt = await publicClient.waitForTransactionReceipt({ hash });

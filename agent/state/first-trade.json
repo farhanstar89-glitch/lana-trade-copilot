@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-28T05:27:09.309Z",
+  "wallet": "0x6b52321A10BEEea49A0909aED976A378bc13F43B",
+  "pool": "0xc076FB478b77633736738579c7f48D2539604a50",
+  "router": "0xa6914E66690c6794244B5f66a09eAEbf66254237",
+  "quoteSource": "TWAP-300s",
+  "quoteUsdtPerWhsk": 54.222738408990935,
+  "spotUsdtPerWhsk": 54.222738408990935,
+  "wrap": {
+    "skipped": true,
+    "reason": "WHSK balance already sufficient"
+  },
+  "approve": null,
+  "swap": {
+    "amountInWhsk": "0.02",
+    "expectedOutUsdt": 1.0844547681798187,
+    "minOutUsdt": 1.0736102204980205,
+    "amountOutMinimum": "1073610220498020480",
+    "txHash": "0x69e968260ad63f98fd6864fe5f791b4f85aa945d2838e82dae5775ffa068c11c",
+    "explorer": "https://testnet-explorer.hskchain.net/tx/0x69e968260ad63f98fd6864fe5f791b4f85aa945d2838e82dae5775ffa068c11c",
+    "blockNumber": "36328486",
+    "actualUsdtReceived": "1.081132671100060126"
+  },
+  "balancesAfter": {
+    "hsk": "0.069775460647160156",
+    "whsk": "0.01",
+    "usdt": "1.081132671100060126"
+  }
+}
